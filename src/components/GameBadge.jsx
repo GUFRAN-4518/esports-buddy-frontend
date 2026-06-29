@@ -1,7 +1,7 @@
 import freefireLogo from '../assets/free_fire.svg';
 import codm from '../assets/codm.png';
 import bgmi from '../assets/bgmi.jpg'; 
-import valorant from '../assets/valorant.svg';
+import valorant from '../assets/Valorant.svg';
 
 const GAME_LOGOS = {
   'Free Fire': freefireLogo,
