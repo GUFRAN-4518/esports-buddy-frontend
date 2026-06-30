@@ -136,7 +136,7 @@ export default function Navbar() {
                     {user.username}
                   </Link>
 
-                  <div className="mt-[65%] pt-6 border-t border-white/10">
+                  <div className="mt-[80%] pt-6 border-t border-white/10">
                     <button onClick={handleLogout} className="flex items-center gap-3 ml-3 text-[16px] font-bold tracking-widest text-red-500 hover:text-red-400 transition-colors w-full text-left">
                       <LogOut size={20} /> LOGOUT
                     </button>
