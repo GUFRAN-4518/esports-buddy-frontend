@@ -8,7 +8,7 @@ import { GAME_CONFIG } from '../config/gameConfig';
 import toast from 'react-hot-toast';
 
 export default function Dashboard() {
-    const { user } = useContext(AuthContext);
+    const { user, login } = useContext(AuthContext);
     const [team, setTeam] = useState(null);
     const [teamName, setTeamName] = useState('');
     const [loading, setLoading] = useState(true);

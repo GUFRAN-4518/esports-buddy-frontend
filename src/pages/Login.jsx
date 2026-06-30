@@ -42,9 +42,9 @@ export default function Login() {
           LOGIN
         </button>
         <div className='mt-6 flex justify-between'>
-          <div className="mx-1">
+          {/* <div className="mx-1">
             <Link to="/forgot-password" className="text-xs text-white hover:text-sky-400 uppercase tracking-widest transition-colors">Forgot Password?</Link>
-          </div>
+          </div> */}
           <div className="mx-1 mt-1 text-xs text-white">
             NO ACCOUNT? <Link to="/register" className="text-xs text-sky-400 hover:text-sky-300 hover:drop-shadow-[0_0_5px_rgba(56,189,248,0.8)] transition-all">REGISTER</Link>
           </div>
