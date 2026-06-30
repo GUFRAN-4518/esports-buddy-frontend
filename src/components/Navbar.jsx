@@ -118,26 +118,26 @@ export default function Navbar() {
 
               {user && (
                 <div className="flex flex-col gap-6 mt-4 h-full">
-                  <Link to="/" onClick={closeMenu} className="items-center flex text-xl font-bold tracking-widest text-slate-300 hover:text-sky-400 transition-colors">
-                    <img src={findTeamsLogo} className='w-10 h-10 invert' alt="" />
+                  <Link to="/" onClick={closeMenu} className="items-center flex text-[16px] font-bold tracking-widest text-slate-300 hover:text-sky-400 transition-colors">
+                    <img src={findTeamsLogo} className='w-7 h-7 invert' alt="" />
                     FIND TEAMS
                   </Link>
 
-                  <Link to="/dashboard" onClick={closeMenu} className="items-center flex text-xl font-bold tracking-widest text-slate-300 hover:text-sky-400 transition-colors">
-                    <img src={mySqaudLogo} className='w-10 h-10 invert mr-1' alt="" />
+                  <Link to="/dashboard" onClick={closeMenu} className="items-center flex text-[16px] font-bold tracking-widest text-slate-300 hover:text-sky-400 transition-colors">
+                    <img src={mySqaudLogo} className='w-7 h-7 invert mr-1' alt="" />
                     MY SQUAD
                   </Link>
-                  <Link to="/my-applications" onClick={closeMenu} className="flex items-center mt-2 text-xl font-bold tracking-widest text-slate-300 hover:text-sky-400 transition-colors">
-                    <img src={myApplicationsLogo} className='w-7 h-7 invert mr-2 ml-1' alt="" />
+                  <Link to="/my-applications" onClick={closeMenu} className="flex items-center mt-2 text-[16px] font-bold tracking-widest text-slate-300 hover:text-sky-400 transition-colors">
+                    <img src={myApplicationsLogo} className='w-5 h-5 invert mr-2 ml-1' alt="" />
                     MY APPLICATIONS
                   </Link>
-                  <Link to="/profile" onClick={closeMenu} className="flex items-center mt-1 text-xl font-bold tracking-widest text-slate-300 hover:text-sky-400 transition-colors">
-                    <img src={profileLogo} className='w-10 h-10 invert mr-1' alt="" />
+                  <Link to="/profile" onClick={closeMenu} className="flex items-center mt-1 text-[16px] font-bold tracking-widest text-slate-300 hover:text-sky-400 transition-colors">
+                    <img src={profileLogo} className='w-7 h-7 invert mr-1' alt="" />
                     {user.username}
                   </Link>
 
-                  <div className="mt-auto pt-6 border-t border-white/10">
-                    <button onClick={handleLogout} className="flex items-center gap-3 ml-3 text-xl font-bold tracking-widest text-red-500 hover:text-red-400 transition-colors w-full text-left">
+                  <div className="mt-[50%] pt-6 border-t border-white/10">
+                    <button onClick={handleLogout} className="flex items-center gap-3 ml-3 text-[16px] font-bold tracking-widest text-red-500 hover:text-red-400 transition-colors w-full text-left">
                       <LogOut size={20} /> LOGOUT
                     </button>
                   </div>
