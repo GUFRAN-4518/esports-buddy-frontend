@@ -100,13 +100,11 @@ export default function Navbar() {
 
         {isMobileMenuOpen && (
           <>
-            {/* Background Overlay */}
             <div
               className={`md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300 ${isMobileMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
               onClick={closeMenu}
             />
 
-            {/* Sliding Sidebar */}
             <div
               className={`md:hidden fixed top-0 right-0 h-screen w-[70%] max-w-sm bg-[#0b0f19] border-l border-white/10 p-6 flex flex-col z-50 transition-transform duration-300 ease-in-out ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'}`}
             >
