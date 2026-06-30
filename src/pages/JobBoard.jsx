@@ -4,6 +4,7 @@ import RoleBadge from '../components/RoleBadge';
 import GameBadge from '../components/GameBadge';
 import { AuthContext } from '../contexts/AuthContext';
 import { GAME_CONFIG } from '../config/gameConfig';
+import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
 export default function JobBoard() {
@@ -12,6 +13,7 @@ export default function JobBoard() {
   const [loading, setLoading] = useState(true);
   const [selectedGame, setSelectedGame] = useState('All');
   const { user } = useContext(AuthContext);
+  const navigate = useNavigate();
 
   const [applyModal, setApplyModal] = useState({ isOpen: false, post: null });
   const [appForm, setAppForm] = useState({ message: '', videoFile: null });
@@ -78,7 +80,7 @@ export default function JobBoard() {
   };
 
   const getButtonConfig = (post) => {
-    if (!user) return { text: 'LOGIN TO APPLY', style: 'opacity-40 cursor-not-allowed', disabled: true };
+    if (!user) return { text: 'APPLY', style: 'hover:bg-slate-700 cursor-pointer text-white', disabled: false, requiresLogin: true };
     if (user.team) return { text: 'ALREADY DEPLOYED', style: 'opacity-40 cursor-not-allowed', disabled: true };
 
     const userGameProfile = user.profiles?.find(p => p.game === post.game);
@@ -162,7 +164,7 @@ export default function JobBoard() {
                 </div>
 
                 <button
-                  onClick={() => setApplyModal({ isOpen: true, post })}
+                  onClick={() => btn.requiresLogin ? navigate('/login') : setApplyModal({ isOpen: true, post })}
                   disabled={btn.disabled}
                   className={`w-full mt-6 bg-slate-800 border border-slate-600 font-bold uppercase tracking-widest py-3 rounded transition-all duration-300 text-xs md:text-sm ${btn.style}`}
                 >
