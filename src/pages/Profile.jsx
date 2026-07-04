@@ -6,7 +6,7 @@ import { GAME_CONFIG } from '../config/gameConfig';
 import toast from 'react-hot-toast';
 
 export default function Profile() {
-  const { user, login, logout } = useContext(AuthContext);
+  const { user, login, logout, updateUserState } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const [isEditing, setIsEditing] = useState(false);
@@ -35,8 +35,8 @@ export default function Profile() {
   const handleUpdate = async (e) => {
     e.preventDefault();
     try {
-      const { data } = await api.put('/users/profile', { username, profiles: [userProfile] });
-      login(data);
+      const { data } = await api.put('/users/profile', { username, profiles: [userProfile] });      
+      updateUserState(data);
       setMessage('Profile updated successfully!');
       toast.success('Profile updated successfully!');
       setIsEditing(false);
