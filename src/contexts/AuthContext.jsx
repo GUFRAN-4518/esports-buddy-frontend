@@ -28,6 +28,11 @@ export const AuthProvider = ({ children }) => {
     localStorage.setItem('user', JSON.stringify(data));
   };
 
+  const updateUserState = (updatedUser) => {
+    setUser(updatedUser);
+    localStorage.setItem('user', JSON.stringify(updatedUser));
+  };
+
   const logout = async () => {
     try {
       await api.post('/auth/logout');
@@ -40,7 +45,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, register, logout, verify }}>
+    <AuthContext.Provider value={{ user, login, register, logout, verify, updateUserState }}>
       {children}
     </AuthContext.Provider>
   );
